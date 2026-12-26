@@ -1,0 +1,7 @@
+*.o
+*.out
+lessudmf
+*.dbs
+*.backup*
+*.autosave*
+*.swp
