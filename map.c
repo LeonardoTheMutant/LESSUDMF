@@ -931,20 +931,28 @@ void TEXTMAP_BuildReferences(void)
             exit(1);
         }
 
-        value = getIntValueFromBlock(line->block, SIDEFRONT_STR);
-        if ((value >= 0) && ((uint32_t)value < sidedefCount)) {
-            line->sidefront = &sidedefs[value];
+        if (BOOL_BlockHasField(line->block, SIDEFRONT_STR)) {
+            value = getIntValueFromBlock(line->block, SIDEFRONT_STR);
+            if ((value >= 0) && ((uint32_t)value < sidedefCount)) {
+                line->sidefront = &sidedefs[value];
+            } else {
+                fprintf(stderr, "%s %s %d's %s points out of bounds (%s is %ld)'\n", ERROR_STR, LINEDEF_STR, i, SIDEFRONT_STR, SIDEFRONT_STR, value);
+                exit(1);
+            }
         } else {
-            fprintf(stderr, "%s %s %d's %s points out of bounds (%s is %ld)'\n", ERROR_STR, LINEDEF_STR, i, SIDEFRONT_STR, SIDEFRONT_STR, value);
-            exit(1);
+            line->sidefront = 0;
         }
 
-        value = getIntValueFromBlock(line->block, SIDEBACK_STR);
-        if ((value >= 0) && ((uint32_t)value < sidedefCount)) {
-            line->sideback = &sidedefs[value];
+        if (BOOL_BlockHasField(line->block, SIDEBACK_STR)) {
+            value = getIntValueFromBlock(line->block, SIDEBACK_STR);
+            if ((value >= 0) && ((uint32_t)value < sidedefCount)) {
+                line->sideback = &sidedefs[value];
+            } else {
+                fprintf(stderr, "%s %s %d's %s points out of bounds (%s is %ld)'\n", ERROR_STR, LINEDEF_STR, i, SIDEBACK_STR, SIDEBACK_STR, value);
+                exit(1);
+            }
         } else {
-            fprintf(stderr, "%s %s %d's %s points out of bounds (%s is %ld)'\n", ERROR_STR, LINEDEF_STR, i, SIDEBACK_STR, SIDEBACK_STR, value);
-            exit(1);
+            line->sideback = 0;
         }
     }
 
